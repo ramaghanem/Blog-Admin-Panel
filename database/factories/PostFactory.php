@@ -3,6 +3,7 @@ namespace Database\Factories;
 
 use App\Models\Post;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Foundation\Auth\User;
 
 /**
  * @extends Factory<Post>
@@ -19,6 +20,8 @@ class PostFactory extends Factory
         return [
             'title'   => fake()->sentence(),
             'content' => fake()->paragraph(),
+            'user_id' => User::inRandomOrder()->first()->id,
+            'is_featured' => fake()->boolean(),
         ];
     }
 }
