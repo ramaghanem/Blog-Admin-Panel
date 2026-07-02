@@ -14,7 +14,9 @@
         <div class="card shadow-sm">
 
             <div class="card-body">
-
+                @if ($post->image)
+                    <img src="{{ asset('storage/' . $post->image) }}" class="img-fluid rounded mb-4">
+                @endif
                 <h2 class="fw-bold mb-3">
                     {{ $post->title }}
                 </h2>
@@ -80,10 +82,10 @@
 
                     <input type="hidden" name="post_id" value="{{ $post->id }}">
 
-                    <div class="mb-3">
+                    {{-- <div class="mb-3">
                         <label class="form-label">Your Name</label>
                         <input type="text" name="author_name" class="form-control"  placeholder="Enter your name">
-                    </div>
+                    </div> --}}
 
                     <div class="mb-3">
                         <label class="form-label">Comment</label>

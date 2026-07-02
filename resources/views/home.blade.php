@@ -9,6 +9,28 @@
 
 <body class="bg-light">
 
+    @guest
+        <a href="{{ route('login') }}" class="btn btn-outline-dark">Login</a>
+
+        <a href="{{ route('register') }}" class="btn btn-dark">Register</a>
+    @endguest
+
+    @auth
+
+        {{-- <span class="me-3">
+        Welcome, {{ Auth::user()->name }}
+    </span> --}}
+
+        <form action="{{ route('logout') }}" method="POST" class="d-inline">
+            @csrf
+
+            <button class="btn btn-outline-danger">
+                Logout
+            </button>
+        </form>
+
+    @endauth
+
     <div class="container mt-5">
 
         <h1 class="text-center mb-5">Blog Posts</h1>
@@ -24,7 +46,12 @@
                 </button>
 
             </div>
-
+            <br>
+            @auth
+                <a href="/posts/create" class="btn btn-dark">
+                    + Create Post
+                </a>
+            @endauth
         </form>
         <h2 class="mb-4">⭐ Featured Posts</h2>
 
@@ -34,10 +61,13 @@
                 <div class="card mb-4 shadow-sm border-warning">
 
                     <div class="card-body">
-
+                        @if ($post->image)
+                            <img src="{{ asset('storage/' . $post->image) }}" class="card-img-top"
+                                style="height:250px; object-fit:cover;">
+                        @endif
                         <h3 class="card-title text-dark text-decoration-none fw-bold">
 
-                                {{ $post->title }}
+                            {{ $post->title }}
 
                         </h3>
 
@@ -74,10 +104,13 @@
             <div class="card mb-4 shadow-sm">
 
                 <div class="card-body">
-
+                    @if ($post->image)
+                        <img src="{{ asset('storage/' . $post->image) }}" class="card-img-top"
+                            style="height:250px; object-fit:cover;">
+                    @endif
                     <h3 class="card-title text-dark text-decoration-none fw-bold">
 
-                            {{ $post->title }}
+                        {{ $post->title }}
 
                     </h3>
                     <p class="text-muted mb-2">

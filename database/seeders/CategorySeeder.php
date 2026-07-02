@@ -13,6 +13,19 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-       Category::factory(5)->create();
+    //    Category::factory(5)->create();
+
+    $categories = [
+    'Technology',
+    'Programming',
+    'Laravel',
+    'PHP',
+];
+
+foreach ($categories as $category) {
+    Category::create([
+        'name' => $category,
+    ]);
+}
     }
 }

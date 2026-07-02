@@ -1,40 +1,17 @@
-<!DOCTYPE html>
-<html>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Dashboard') }}
+        </h2>
+    </x-slot>
 
-<head>
-
-    <title>Dashboard</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-</head>
-
-<body class="bg-light">
-
-<div class="container mt-5">
-
-    <h2 class="mb-4">Dashboard</h2>
-
-    <div class="card p-4 shadow-sm">
-
-        <h5>Total Posts: {{ $postsCount }}</h5>
-
-        <hr>
-
-        <h5>Total Categories: {{ $categoriesCount }}</h5>
-
-        <hr>
-
-        <h5>Total Comments: {{ $commentsCount }}</h5>
-
-        <hr>
-
-        <h5>Featured Posts: {{ $featuredPostsCount }}</h5>
-
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900">
+                    {{ __("You're logged in!") }}
+                </div>
+            </div>
+        </div>
     </div>
-
-</div>
-
-</body>
-
-</html>
+</x-app-layout>

@@ -1,9 +1,19 @@
 <?php
 namespace App\Models;
 
+use App\Models\Category;
+use App\Models\Comment;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+#[Fillable([
+    'title',
+    'content',
+    'image',
+    'user_id',
+    'is_featured'
+])]
 class Post extends Model
 {
     use HasFactory;
