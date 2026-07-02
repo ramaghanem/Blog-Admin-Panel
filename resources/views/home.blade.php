@@ -104,6 +104,8 @@
             <div class="card mb-4 shadow-sm">
 
                 <div class="card-body">
+
+
                     @if ($post->image)
                         <img src="{{ asset('storage/' . $post->image) }}" class="card-img-top"
                             style="height:250px; object-fit:cover;">
@@ -113,6 +115,22 @@
                         {{ $post->title }}
 
                     </h3>
+                    @auth
+                        @if (auth()->user()->is_admin)
+                            <a href="{{ route('posts.edit', $post) }}" class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <form action="{{ route('posts.destroy', $post) }}" method="POST" class="d-inline">
+                                @csrf
+                                @method('DELETE')
+
+                                <button class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+                            </form>
+                        @endif
+                    @endauth
                     <p class="text-muted mb-2">
                         By: {{ $post->user->name }}
                     </p>

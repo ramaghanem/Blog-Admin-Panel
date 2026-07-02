@@ -8,6 +8,7 @@ use App\Models\Comment;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class PostController extends Controller
 {
@@ -37,6 +38,7 @@ class PostController extends Controller
 
     public function dashboard()
     {
+        Gate::authorize('admin');
         $postsCount = Post::count();
 
         $categoriesCount = Category::count();
@@ -45,7 +47,7 @@ class PostController extends Controller
 
         $featuredPostsCount = Post::where('is_featured', true)->count();
 
-        return view('dashboard', compact(
+        return view('admin.dashboard', compact(
             'postsCount',
             'categoriesCount',
             'commentsCount',
@@ -86,4 +88,41 @@ class PostController extends Controller
 
         return redirect('/');
     }
+
+
+
+    public function edit(Post $post)
+{
+    $categories = Category::all();
+
+    return view('edit-post', compact('post', 'categories'));
 }
+public function update(StorePostRequest $request, Post $post)
+{
+    if ($request->hasFile('image')) {
+
+        $image = $request->file('image')->store('posts', 'public');
+
+        $post->image = $image;
+    }
+
+    $post->title = $request->title;
+    $post->content = $request->content;
+
+    $post->save();
+
+    $post->categories()->sync($request->category);
+
+    return redirect('/');
+}
+
+    public function destroy(Post $post)
+{
+    $post->categories()->detach();
+
+    $post->delete();
+
+    return redirect('/');
+}
+}
+

@@ -16,6 +16,7 @@
         <div class="card-body">
 
             <h2 class="mb-4">Create New Post</h2>
+            
 
             <form action="/posts" method="POST" enctype="multipart/form-data">
 
